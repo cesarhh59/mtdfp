@@ -26,10 +26,12 @@ export default async function decorate(block) {
   });
   footer.querySelectorAll('.footer-social a').forEach((a) => {
     const icon = a.querySelector('.icon');
-    if (!a.getAttribute('aria-label')) {
-      const name = [...(icon?.classList || [])].find((c) => c.startsWith('icon-'))?.slice(5);
-      a.setAttribute('aria-label', a.textContent.trim() || name || a.hostname);
-    }
+    const name = [...(icon?.classList || [])].find((c) => c.startsWith('icon-'))?.slice(5);
+    const label = a.textContent.trim() || name || a.hostname;
+    const hidden = document.createElement('span');
+    hidden.className = 'visually-hidden';
+    hidden.textContent = label;
+    a.replaceChildren(...(icon ? [icon] : []), hidden);
   });
   footer.querySelectorAll('a[href^="http"]').forEach((a) => {
     if (new URL(a.href).origin !== window.location.origin) {

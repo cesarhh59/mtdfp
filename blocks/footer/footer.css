@@ -94,11 +94,13 @@ footer .footer-links .footer-social a:hover {
 }
 
 footer .footer-social .icon {
+  display: block;
   width: 11px;
   height: 11px;
 }
 
 footer .footer-social .icon img {
+  display: block;
   filter: invert(1);
 }
 
