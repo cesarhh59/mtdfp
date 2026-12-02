@@ -387,3 +387,37 @@ main > .section .default-content-wrapper picture img {
   display: block;
   width: 100%;
 }
+
+/* lists in running text */
+main .default-content-wrapper ul {
+  margin: 16px 0 0;
+  padding-left: 24px;
+}
+
+main .default-content-wrapper li {
+  margin-bottom: 8px;
+}
+
+main .default-content-wrapper li::marker {
+  color: #c70024;
+}
+
+/* article template: legal and informational pages */
+body.article main > .section .default-content-wrapper > h1,
+body.article main > .section .default-content-wrapper > h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+body.article main h1 + p {
+  margin-top: 16px;
+}
+
+@media (width >= 900px) {
+  body.article main > .section .default-content-wrapper > h1,
+  body.article main > .section .default-content-wrapper > h2 {
+    font-size: 44px;
+  }
+}

@@ -30,6 +30,7 @@ footer .footer-logos > div {
 footer .footer-logos ul,
 footer .footer-logos .default-content-wrapper {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   justify-content: space-around;
   align-items: center;

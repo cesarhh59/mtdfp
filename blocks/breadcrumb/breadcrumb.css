@@ -1,0 +1,48 @@
+main > .section.breadcrumb-container {
+  margin-top: 28px;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumb a:any-link {
+  font-weight: 700;
+}
+
+.breadcrumb li + li::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background-color: #696e75;
+  mask: url('../../icons/chevron-down.svg') center / contain no-repeat;
+  transform: rotate(-90deg);
+}
+
+/* small screens show only a back link to the parent */
+@media (width < 900px) {
+  .breadcrumb li:not(:last-child) {
+    display: none;
+  }
+
+  .breadcrumb li:last-child::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-color: var(--link-color);
+    mask: url('../../icons/arrow-right.svg') center / contain no-repeat;
+    transform: rotate(180deg);
+  }
+}

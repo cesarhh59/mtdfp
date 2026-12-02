@@ -209,7 +209,8 @@ header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
   padding: 8px 0;
 }
 
-header nav .nav-sections a[aria-current='page'] {
+header nav .nav-sections a[aria-current='page'],
+header nav .nav-sections .nav-current > button > span {
   text-decoration: underline;
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
