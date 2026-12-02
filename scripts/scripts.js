@@ -10,6 +10,9 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  readBlockConfig,
+  toCamelCase,
+  toClassName,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -143,6 +146,51 @@ function decorateButtons(main) {
 }
 
 /**
+ * Wraps a picture in the link that follows it when that link shows its own URL,
+ * which is how linked images are authored in documents.
+ * @param {Element} main The container element
+ */
+function decorateLinkedPictures(main) {
+  main.querySelectorAll('picture').forEach((picture) => {
+    if (picture.closest('a')) return;
+    const p = picture.parentElement;
+    const candidates = [picture.nextElementSibling, p?.nextElementSibling?.firstElementChild];
+    const link = candidates.find((el) => el?.tagName === 'A'
+      && el.parentElement.textContent.trim() === el.textContent.trim()
+      && el.textContent.trim() === el.getAttribute('href'));
+    if (!link) return;
+    const linkParent = link.parentElement;
+    link.textContent = '';
+    picture.replaceWith(link);
+    link.append(picture);
+    const emptyParent = !linkParent.textContent.trim() && !linkParent.children.length;
+    if (linkParent !== p && emptyParent) linkParent.remove();
+  });
+}
+
+/**
+ * Applies `section-metadata` blocks left in the markup: `Style` becomes classes,
+ * any other key becomes a data attribute on the section.
+ * @param {Element} main The container element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > .section .section-metadata').forEach((meta) => {
+    const section = meta.closest('.section');
+    Object.entries(readBlockConfig(meta)).forEach(([key, value]) => {
+      if (key === 'style') {
+        String(value).split(',').map(toClassName).filter(Boolean)
+          .forEach((c) => section.classList.add(c));
+      } else {
+        section.dataset[toCamelCase(key)] = value;
+      }
+    });
+    const wrapper = meta.parentElement;
+    meta.remove();
+    if (!wrapper.children.length) wrapper.remove();
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,7 +199,9 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
   decorateBlocks(main);
+  decorateLinkedPictures(main);
   decorateButtons(main);
 }
 
@@ -160,7 +210,7 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = 'es';
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

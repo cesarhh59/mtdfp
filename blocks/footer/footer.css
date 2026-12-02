@@ -1,20 +1,137 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
-}
-
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  font-size: var(--body-font-size-m);
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer .footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer .section > div {
+  box-sizing: border-box;
+  margin: auto;
+}
+
+/* funding logos */
+footer .footer-logos {
+  border-top: 1px solid #eee;
+  padding: 40px 24px;
+}
+
+footer .footer-logos > div {
+  max-width: 1200px;
+}
+
+footer .footer-logos ul,
+footer .footer-logos .default-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  gap: 32px;
+}
+
+footer .footer-logos img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+/* institutional logo and copyright */
+footer .footer-legal img {
+  display: block;
+  width: auto;
+  height: 70px;
+}
+
+/* links and social */
+footer .footer-links,
+footer .footer-legal {
+  background-color: var(--footer-color);
+  padding: 16px;
+}
+
+footer .footer-links .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+footer .footer-links ul:not(.footer-social) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  line-height: 24px;
+}
+
+footer .footer-links a:any-link,
+footer .footer-legal a:any-link {
+  color: #333;
+}
+
+footer .footer-social {
+  display: flex;
+  gap: 16px;
+}
+
+footer .footer-links .footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #333;
+}
+
+footer .footer-links .footer-social a:hover {
+  background-color: var(--link-color);
+}
+
+footer .footer-social .icon {
+  width: 11px;
+  height: 11px;
+}
+
+footer .footer-social .icon img {
+  filter: invert(1);
+}
+
+/* institutional logo and copyright */
+footer .footer-legal {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  font-size: var(--body-font-size-xs);
+  color: #333;
+}
+
+footer .footer-legal .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer-logos {
+    padding: 56px 24px;
+  }
+
+  footer .footer-links .default-content-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  footer .footer-links ul:not(.footer-social) {
+    flex: 1;
+  }
+
+  footer .footer-social {
+    padding-top: 4px;
   }
 }

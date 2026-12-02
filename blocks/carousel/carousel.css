@@ -1,0 +1,156 @@
+main > .section > .carousel-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.carousel {
+  position: relative;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+}
+
+.carousel-slides {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.carousel-slide-image,
+.carousel-slide-image p {
+  margin: 0;
+  line-height: 0;
+}
+
+.carousel-slide-image a {
+  display: block;
+}
+
+.carousel-slide-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 400;
+  object-fit: cover;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 38px;
+  padding: 0 16px;
+}
+
+.carousel-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.carousel-play,
+.carousel-prev,
+.carousel-next {
+  height: 32px;
+  background-color: var(--link-color);
+  color: var(--background-color);
+}
+
+.carousel-controls .carousel-play {
+  gap: 6px;
+  padding: 0 8px;
+  font-size: var(--body-font-size-m);
+}
+
+.carousel-play-icon {
+  width: 10px;
+  height: 10px;
+  border-left: 3px solid currentcolor;
+  border-right: 3px solid currentcolor;
+  box-sizing: border-box;
+}
+
+.carousel-play.is-paused .carousel-play-icon {
+  border-style: solid;
+  border-width: 5px 0 5px 9px;
+  border-color: transparent transparent transparent currentcolor;
+}
+
+.carousel-prev,
+.carousel-next {
+  width: 32px;
+}
+
+.carousel-prev::before,
+.carousel-next::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url('../../icons/chevron-down.svg') center / contain no-repeat;
+  transform: rotate(-90deg);
+}
+
+.carousel-prev::before {
+  transform: rotate(90deg);
+}
+
+.carousel-play:hover,
+.carousel-prev:hover,
+.carousel-next:hover {
+  background-color: var(--link-hover-color);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 12px;
+  margin: 0 6px;
+}
+
+.carousel-controls .carousel-dots button {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--link-color);
+  background-color: transparent;
+}
+
+.carousel-controls .carousel-dots button[aria-current='true'] {
+  background-color: var(--link-color);
+}
+
+@media (width < 600px) {
+  .carousel-controls .carousel-play {
+    width: 32px;
+    padding: 0;
+  }
+
+  .carousel-play-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slides {
+    transition: none;
+  }
+}
