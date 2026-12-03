@@ -117,6 +117,12 @@
   object-fit: contain;
 }
 
+/* metadata lines (dates, issuer) above the card title */
+.cards.featured .cards-card-body p:not(:last-child) {
+  font-size: var(--body-font-size-xs);
+  color: #333;
+}
+
 /* horizontal: logo left, text right */
 .cards.horizontal > ul > li {
   flex-direction: column;

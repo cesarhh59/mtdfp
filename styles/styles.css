@@ -366,6 +366,17 @@ main .section.grey {
   }
 }
 
+main .section.highlight .default-content-wrapper {
+  padding: 0 24px;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+main.has-sidenav > .section.highlight {
+  margin-bottom: 64px;
+  padding: 40px 0;
+}
+
 /* page title band */
 main > .section.title {
   margin: 0 0 32px;
@@ -450,4 +461,8 @@ body.article main h1 + p {
   body.article main > .section .default-content-wrapper > h2 {
     font-size: 44px;
   }
+}
+
+main .section.highlight .default-content-wrapper > p:first-child {
+  margin-top: 0;
 }
