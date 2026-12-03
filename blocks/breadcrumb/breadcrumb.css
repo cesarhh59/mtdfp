@@ -33,11 +33,17 @@ main > .section.breadcrumb-container {
 
 /* small screens show only a back link to the parent */
 @media (width < 900px) {
-  .breadcrumb li:not(:last-child) {
+  .breadcrumb li {
     display: none;
   }
 
-  .breadcrumb li:last-child::before {
+  .breadcrumb li:not(.breadcrumb-current):has(+ .breadcrumb-current),
+  .breadcrumb li:last-child:not(.breadcrumb-current) {
+    display: flex;
+  }
+
+  .breadcrumb li:not(.breadcrumb-current):has(+ .breadcrumb-current)::before,
+  .breadcrumb li:last-child:not(.breadcrumb-current)::before {
     content: '';
     width: 20px;
     height: 20px;

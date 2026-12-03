@@ -10,6 +10,7 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
   readBlockConfig,
   toCamelCase,
   toClassName,
@@ -77,11 +78,29 @@ function buildWidgetAutoBlocks(main) {
 }
 
 /**
+ * Adds the side navigation referenced by the `sidenav` page metadata.
+ * @param {Element} main The container element
+ */
+function buildSideNav(main) {
+  const path = getMetadata('sidenav');
+  // fragments are decorated with decorateMain too; only the page gets a side nav
+  if (!path || main !== document.querySelector('main')) return;
+  const link = document.createElement('a');
+  link.href = path;
+  link.textContent = path;
+  const section = document.createElement('div');
+  section.append(buildBlock('side-nav', { elems: [link] }));
+  main.prepend(section);
+  main.classList.add('has-sidenav');
+}
+
+/**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
 function buildAutoBlocks(main) {
   try {
+    buildSideNav(main);
     // auto load `*/fragments/*` references
     const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')].filter((f) => !f.closest('.fragment'));
     if (fragments.length > 0) {
@@ -191,6 +210,31 @@ function decorateSectionMetadata(main) {
 }
 
 /**
+ * Marks text links in the page body: external links open in a new tab, and links
+ * standing alone in a paragraph get an arrow or document glyph.
+ * @param {Element} main The main element
+ */
+function decorateTextLinks(main) {
+  if (main !== document.querySelector('main')) return;
+  main.querySelectorAll('.default-content-wrapper a[href]').forEach((a) => {
+    if (a.classList.contains('button') || a.querySelector('picture, img')) return;
+    const url = new URL(a.href, window.location);
+    if (/^https?:$/.test(url.protocol) && url.origin !== window.location.origin) {
+      a.classList.add('link-external');
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      const hint = document.createElement('span');
+      hint.className = 'visually-hidden';
+      hint.textContent = ' (se abre en ventana nueva)';
+      a.append(hint);
+    }
+    const p = a.closest('p');
+    if (p && p.textContent.trim() === a.textContent.trim()) a.classList.add('link-standalone');
+    if (/\.pdf$/i.test(url.pathname)) a.classList.add('link-document');
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -203,6 +247,7 @@ export function decorateMain(main) {
   decorateBlocks(main);
   decorateLinkedPictures(main);
   decorateButtons(main);
+  decorateTextLinks(main);
 }
 
 /**

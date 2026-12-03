@@ -1,0 +1,132 @@
+/* page layout with a side navigation column */
+main > .section.side-nav-container {
+  display: none;
+}
+
+@media (width >= 900px) {
+  main.has-sidenav {
+    display: flow-root;
+    box-sizing: border-box;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    background: linear-gradient(#e5e5e5, #e5e5e5) no-repeat 287px 0 / 1px 100%;
+  }
+
+  main.has-sidenav > .section {
+    margin-left: 288px;
+  }
+
+  main.has-sidenav > .section > div {
+    max-width: none;
+    padding: 0;
+  }
+
+  main.has-sidenav > .section.side-nav-container {
+    display: block;
+    float: left;
+    width: 264px;
+    margin: 0 0 48px;
+  }
+}
+
+.side-nav nav {
+  padding-top: 24px;
+}
+
+.side-nav .side-nav-title {
+  margin: 0;
+  padding: 0 12px 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 32px;
+  hyphens: auto;
+}
+
+.side-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-nav nav > ul {
+  border-top: 1px solid #ddd;
+}
+
+.side-nav nav > ul > li {
+  border-bottom: 1px solid #ddd;
+}
+
+.side-nav a:any-link,
+.side-nav button {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-left: 4px solid transparent;
+  padding: 12px 20px 12px 12px;
+  background: none;
+  color: var(--text-color);
+  font: inherit;
+  font-size: var(--heading-font-size-xs);
+  line-height: 24px;
+  text-align: left;
+  text-decoration: none;
+  hyphens: auto;
+  cursor: pointer;
+}
+
+.side-nav nav a:hover,
+.side-nav nav button:hover {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+.side-nav ul ul a:any-link,
+.side-nav ul ul button[aria-controls] {
+  padding-left: 36px;
+}
+
+.side-nav ul ul ul a:any-link,
+.side-nav ul ul ul button[aria-controls] {
+  padding-left: 52px;
+}
+
+.side-nav button::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  background-color: currentcolor;
+  mask: url('../../icons/chevron-down.svg') center / contain no-repeat;
+  transition: transform 0.2s ease;
+}
+
+.side-nav button[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+
+.side-nav nav > ul > li > button[aria-expanded='true'] {
+  font-weight: 700;
+}
+
+.side-nav button[aria-expanded='false'] + ul {
+  display: none;
+}
+
+.side-nav a[aria-current='page'] {
+  border-left-color: var(--link-color);
+  background-color: #eceff2;
+  color: var(--link-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-nav button::after {
+    transition: none;
+  }
+}

@@ -1,14 +1,26 @@
 export default function decorate(block) {
-  const links = [...block.querySelectorAll('a[href]')];
-  if (!links.length) return;
+  // each list item (or bare link) is a crumb; an item without a link is the current page
+  const items = block.querySelector('li')
+    ? [...block.querySelectorAll('li')]
+    : [...block.querySelectorAll('a[href]')];
+  if (!items.length) return;
 
   const nav = document.createElement('nav');
   nav.setAttribute('aria-label', 'Migas de pan');
   const list = document.createElement('ol');
-  links.forEach((a) => {
+  items.forEach((item) => {
     const li = document.createElement('li');
-    a.removeAttribute('class');
-    li.append(a);
+    const a = item.tagName === 'A' ? item : item.querySelector('a[href]');
+    if (a) {
+      a.removeAttribute('class');
+      li.append(a);
+    } else {
+      const current = document.createElement('span');
+      current.setAttribute('aria-current', 'page');
+      current.textContent = item.textContent.trim();
+      li.className = 'breadcrumb-current';
+      li.append(current);
+    }
     list.append(li);
   });
   nav.append(list);
