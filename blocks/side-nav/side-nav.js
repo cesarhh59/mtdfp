@@ -13,6 +13,8 @@ function decorateList(list, prefix) {
   const here = normalize(window.location.pathname);
   let containsCurrent = false;
   [...list.children].forEach((item, i) => {
+    // the pipeline wraps list item content in <p>
+    item.querySelectorAll(':scope > p').forEach((p) => p.replaceWith(...p.childNodes));
     const link = item.querySelector(':scope > a');
     if (link && normalize(new URL(link.href).pathname) === here) {
       link.setAttribute('aria-current', 'page');
