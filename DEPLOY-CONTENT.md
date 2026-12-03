@@ -101,6 +101,8 @@ En el HTML, refiérete a ellas con la URL de DA:
 <img src="https://content.da.live/cesarhh59/mtdfp/media/logo.png" alt="…">
 ```
 
+Los PDF se suben igual (`type=application/pdf`) y se enlazan con su ruta del sitio, por ejemplo `/ministerio/organigrama-mtdfp.pdf`. Después hay que previsualizar el PDF como si fuera una página (paso 5).
+
 ## 5. Previsualizar (aem.page)
 
 ```bash
